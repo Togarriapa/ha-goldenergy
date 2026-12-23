@@ -1,5 +1,10 @@
 # Goldenergy for Home Assistant
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Togarriapa/ha-goldenergy/main/custom_components/goldenergy/brand/dark_logo.png">
+  <img src="https://raw.githubusercontent.com/Togarriapa/ha-goldenergy/main/custom_components/goldenergy/brand/logo.png" alt="Goldenergy logo" height="96">
+</picture>
+
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-togarriapa-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/togarriapa)
 
 Unofficial custom integration that reads your [Goldenergy](https://goldenergy.pt) (Portugal) customer area. Gas and electricity, every account on your login, and the Energy dashboard.
