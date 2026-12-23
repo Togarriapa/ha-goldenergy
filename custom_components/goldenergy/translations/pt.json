@@ -141,14 +141,30 @@
     }
   },
   "exceptions": {
-    "above_average": "A leitura está acima do seu consumo médio. Confirme-a e repita com a confirmação de consumo acima da média ativada.",
-    "below_last": "A leitura é inferior à última leitura registada.",
-    "reading_rejected": "A Goldenergy recusou a leitura: {message}",
-    "api_error": "Não foi possível contactar a Goldenergy: {error}",
-    "invalid_values": "Eram esperados {expected} valores ({registers}), mas foram indicados {count}.",
-    "no_service": "Não existe nenhum serviço de {energy} para este destino.",
-    "ambiguous_account": "Esta entrada tem mais do que uma conta com {energy}. Escolha antes um dispositivo Goldenergy.",
-    "unknown_target": "Este dispositivo ou entrada da Goldenergy não está carregado."
+    "above_average": {
+      "message": "A leitura está acima do seu consumo médio. Confirme-a e repita com a confirmação de consumo acima da média ativada."
+    },
+    "below_last": {
+      "message": "A leitura é inferior à última leitura registada."
+    },
+    "reading_rejected": {
+      "message": "A Goldenergy recusou a leitura: {message}"
+    },
+    "api_error": {
+      "message": "Não foi possível contactar a Goldenergy: {error}"
+    },
+    "invalid_values": {
+      "message": "Eram esperados {expected} valores ({registers}), mas foram indicados {count}."
+    },
+    "no_service": {
+      "message": "Não existe nenhum serviço de {energy} para este destino."
+    },
+    "ambiguous_account": {
+      "message": "Esta entrada tem mais do que uma conta com {energy}. Escolha antes um dispositivo Goldenergy."
+    },
+    "unknown_target": {
+      "message": "Este dispositivo ou entrada da Goldenergy não está carregado."
+    }
   },
   "services": {
     "submit_reading": {

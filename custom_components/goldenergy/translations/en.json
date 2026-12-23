@@ -141,14 +141,30 @@
     }
   },
   "exceptions": {
-    "above_average": "The reading is above your average consumption. Check it, then repeat with confirm above average turned on.",
-    "below_last": "The reading is below the last registered reading.",
-    "reading_rejected": "Goldenergy refused the reading: {message}",
-    "api_error": "Could not reach Goldenergy: {error}",
-    "invalid_values": "Expected {expected} values ({registers}) but got {count}.",
-    "no_service": "No {energy} service found for this target.",
-    "ambiguous_account": "This entry has more than one account with {energy}. Pick a Goldenergy device instead.",
-    "unknown_target": "That is not a loaded Goldenergy device or entry."
+    "above_average": {
+      "message": "The reading is above your average consumption. Check it, then repeat with confirm above average turned on."
+    },
+    "below_last": {
+      "message": "The reading is below the last registered reading."
+    },
+    "reading_rejected": {
+      "message": "Goldenergy refused the reading: {message}"
+    },
+    "api_error": {
+      "message": "Could not reach Goldenergy: {error}"
+    },
+    "invalid_values": {
+      "message": "Expected {expected} values ({registers}) but got {count}."
+    },
+    "no_service": {
+      "message": "No {energy} service found for this target."
+    },
+    "ambiguous_account": {
+      "message": "This entry has more than one account with {energy}. Pick a Goldenergy device instead."
+    },
+    "unknown_target": {
+      "message": "That is not a loaded Goldenergy device or entry."
+    }
   },
   "services": {
     "submit_reading": {
