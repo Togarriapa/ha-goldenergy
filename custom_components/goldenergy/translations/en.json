@@ -1,0 +1,35 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Goldenergy customer area",
+        "description": "The same login as clientes.goldenergy.pt and the Goldenergy app.",
+        "data": {
+          "username": "Client number or NIF",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Goldenergy refused the login. Check the client number or NIF and the password.",
+      "cannot_connect": "Could not reach Goldenergy."
+    },
+    "abort": {
+      "already_configured": "This Goldenergy account is already set up."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": { "name": "Balance" },
+      "invoice_amount": { "name": "Latest invoice" },
+      "invoice_due": { "name": "Latest invoice due date" },
+      "invoice_status": {
+        "name": "Latest invoice status",
+        "state": { "paid": "Paid", "pending": "Pending" }
+      },
+      "reading_date": { "name": "Last meter reading" },
+      "next_reading_date": { "name": "Next meter reading" },
+      "month_kwh": { "name": "Electricity last month" }
+    }
+  }
+}

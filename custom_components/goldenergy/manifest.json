@@ -1,0 +1,12 @@
+{
+  "domain": "goldenergy",
+  "name": "Goldenergy",
+  "codeowners": ["@Togarriapa"],
+  "config_flow": true,
+  "documentation": "https://github.com/Togarriapa/ha-goldenergy",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Togarriapa/ha-goldenergy/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
