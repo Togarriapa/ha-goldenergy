@@ -2,49 +2,42 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
-import logging
-
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_PASSWORD, CONF_USERNAME, Platform
-from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryAuthFailed
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.const import Platform
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.typing import ConfigType
 
-from .api import ApiError, AuthError, GoldenergyClient
 from .const import DOMAIN
+from .coordinator import GoldenergyCoordinator
+from .services import async_register_services
 
-_LOGGER = logging.getLogger(__name__)
-PLATFORMS = [Platform.BINARY_SENSOR, Platform.CALENDAR, Platform.SENSOR]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.CALENDAR, Platform.EVENT, Platform.SENSOR]
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
-type GoldenergyConfigEntry = ConfigEntry[DataUpdateCoordinator[dict]]
+type GoldenergyConfigEntry = ConfigEntry[GoldenergyCoordinator]
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    async_register_services(hass)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: GoldenergyConfigEntry) -> bool:
-    client = GoldenergyClient(
-        async_get_clientsession(hass), entry.data[CONF_USERNAME], entry.data[CONF_PASSWORD]
-    )
-
-    async def update() -> dict:
-        try:
-            return await client.fetch_summary()
-        except AuthError as err:
-            raise ConfigEntryAuthFailed(str(err)) from err
-        except ApiError as err:
-            raise UpdateFailed(str(err)) from err
-
-    coordinator = DataUpdateCoordinator(
-        hass,
-        _LOGGER,
-        config_entry=entry,
-        name=DOMAIN,
-        update_method=update,
-        update_interval=timedelta(hours=6),  # bills and readings change a few times a month
-    )
+    coordinator = GoldenergyCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    accounts = set(coordinator.data["accounts"])
+
+    @callback
+    def reload_on_new_account() -> None:
+        # Entities are made per account at setup, so a new account needs a reload.
+        if set(coordinator.data["accounts"]) != accounts:
+            hass.config_entries.async_schedule_reload(entry.entry_id)
+
+    entry.async_on_unload(coordinator.async_add_listener(reload_on_new_account))
     return True
 
 

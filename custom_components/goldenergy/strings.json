@@ -12,7 +12,9 @@
       "reauth_confirm": {
         "title": "Goldenergy login refused",
         "description": "Goldenergy no longer accepts the saved password for {username}. Enter the current one.",
-        "data": { "password": "Password" }
+        "data": {
+          "password": "Password"
+        }
       }
     },
     "error": {
@@ -24,24 +26,160 @@
       "reauth_successful": "Password updated."
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Goldenergy options",
+        "description": "Gas meters count cubic metres, but gas is billed in kWh. Enter the conversion factor from your invoice to get gas in kWh.",
+        "data": {
+          "gas_kwh_per_m3": "Gas conversion factor (kWh per m³)"
+        },
+        "data_description": {
+          "gas_kwh_per_m3": "Applies to new data only; statistics already imported keep the old factor."
+        }
+      }
+    }
+  },
   "entity": {
     "binary_sensor": {
-      "invoice_unpaid": { "name": "Invoice unpaid" }
+      "invoice_unpaid": {
+        "name": "Invoice unpaid"
+      }
     },
     "calendar": {
-      "invoices": { "name": "Invoices" }
+      "invoices": {
+        "name": "Invoices"
+      }
+    },
+    "event": {
+      "new_invoice": {
+        "name": "New invoice",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_invoice": "New invoice"
+            }
+          }
+        }
+      }
     },
     "sensor": {
-      "balance": { "name": "Balance" },
-      "invoice_amount": { "name": "Latest invoice" },
-      "invoice_due": { "name": "Latest invoice due date" },
+      "balance": {
+        "name": "Balance"
+      },
+      "invoice_amount": {
+        "name": "Latest invoice"
+      },
+      "invoice_due": {
+        "name": "Latest invoice due date"
+      },
       "invoice_status": {
         "name": "Latest invoice status",
-        "state": { "paid": "Paid", "pending": "Pending" }
+        "state": {
+          "paid": "Paid",
+          "pending": "Pending"
+        }
       },
-      "reading_date": { "name": "Last meter reading" },
-      "next_reading_date": { "name": "Next meter reading" },
-      "month_kwh": { "name": "Electricity last month" }
+      "reading_date": {
+        "name": "Last meter reading"
+      },
+      "next_reading_date": {
+        "name": "Next meter reading"
+      },
+      "month_kwh": {
+        "name": "Electricity last month"
+      },
+      "amount_owed": {
+        "name": "Amount owed"
+      },
+      "billed_12m": {
+        "name": "Billed in the last 12 months"
+      },
+      "price_per_kwh": {
+        "name": "Average price per kWh"
+      },
+      "electricity_meter_index": {
+        "name": "Electricity meter index"
+      },
+      "electricity_last_consumption": {
+        "name": "Electricity since previous reading"
+      },
+      "electricity_power": {
+        "name": "Contracted power"
+      },
+      "electricity_tariff": {
+        "name": "Tariff",
+        "state": {
+          "simples": "Simple",
+          "bi_horario": "Two-rate",
+          "tri_horario": "Three-rate"
+        }
+      },
+      "gas_meter_index": {
+        "name": "Gas meter index"
+      },
+      "gas_meter_index_energy": {
+        "name": "Gas meter index (energy)"
+      },
+      "gas_last_consumption": {
+        "name": "Gas since previous reading"
+      },
+      "gas_last_consumption_energy": {
+        "name": "Gas since previous reading (energy)"
+      },
+      "register_index": {
+        "name": "Meter index {register}"
+      }
+    }
+  },
+  "selector": {
+    "energy": {
+      "options": {
+        "electricity": "Electricity",
+        "gas": "Gas"
+      }
+    }
+  },
+  "exceptions": {
+    "above_average": "The reading is above your average consumption. Check it, then repeat with confirm above average turned on.",
+    "below_last": "The reading is below the last registered reading.",
+    "reading_rejected": "Goldenergy refused the reading: {message}",
+    "api_error": "Could not reach Goldenergy: {error}",
+    "invalid_values": "Expected {expected} values ({registers}) but got {count}.",
+    "no_service": "No {energy} service found for this target.",
+    "ambiguous_account": "This entry has more than one account with {energy}. Pick a Goldenergy device instead.",
+    "unknown_target": "That is not a loaded Goldenergy device or entry."
+  },
+  "services": {
+    "submit_reading": {
+      "name": "Submit meter reading",
+      "description": "Sends a meter reading to Goldenergy, as on the customer area.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Goldenergy account to send the reading for."
+        },
+        "config_entry_id": {
+          "name": "Config entry",
+          "description": "Use instead of the device when the entry has a single account with this energy."
+        },
+        "energy": {
+          "name": "Energy",
+          "description": "Which meter the reading is for."
+        },
+        "values": {
+          "name": "Values",
+          "description": "Whole-number index of each register, in the order of the meter (for example vazio, ponta, cheia). Gas has one value."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Date of the reading. Defaults to today."
+        },
+        "confirm_above_average": {
+          "name": "Confirm above average",
+          "description": "Send it even if Goldenergy says the consumption is above average."
+        }
+      }
     }
   }
 }

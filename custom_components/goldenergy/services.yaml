@@ -1,0 +1,30 @@
+submit_reading:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: goldenergy
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: goldenergy
+    energy:
+      default: electricity
+      selector:
+        select:
+          translation_key: energy
+          options:
+            - electricity
+            - gas
+    values:
+      required: true
+      example: "[1234, 2345, 3456]"
+      selector:
+        object:
+    date:
+      selector:
+        date:
+    confirm_above_average:
+      default: false
+      selector:
+        boolean:

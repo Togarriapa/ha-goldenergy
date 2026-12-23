@@ -6,45 +6,37 @@ from typing import Any
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass, BinarySensorEntity
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
 from . import GoldenergyConfigEntry
-from .const import DOMAIN
+from .entity import GoldenergyEntity
 
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: GoldenergyConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
-    async_add_entities([GoldenergyInvoiceUnpaid(entry.runtime_data)])
+    coordinator = entry.runtime_data
+    async_add_entities(GoldenergyInvoiceUnpaid(coordinator, a) for a in coordinator.data["accounts"])
 
 
-class GoldenergyInvoiceUnpaid(CoordinatorEntity, BinarySensorEntity):
-    _attr_has_entity_name = True
+class GoldenergyInvoiceUnpaid(GoldenergyEntity, BinarySensorEntity):
     _attr_translation_key = "invoice_unpaid"
     _attr_device_class = BinarySensorDeviceClass.PROBLEM
 
-    def __init__(self, coordinator) -> None:
-        super().__init__(coordinator)
-        account = coordinator.data["account"]
-        self._attr_unique_id = f"{account}_invoice_unpaid"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, account)},
-            name=f"Goldenergy {account}",
-            manufacturer="Goldenergy",
-            entry_type=DeviceEntryType.SERVICE,
-        )
+    def __init__(self, coordinator, account: str) -> None:
+        super().__init__(coordinator, account, "invoice_unpaid")
 
     @property
     def is_on(self) -> bool | None:
-        status = self.coordinator.data["invoice_status"]
+        status = self.account_data["invoice_status"] if self.account_data else None
         return None if status is None else status != "paid"
 
     @property
-    def extra_state_attributes(self) -> dict[str, Any]:
-        d = self.coordinator.data
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        d = self.account_data
+        if d is None:
+            return None
         due = d["invoice_due"]
         return {
             "amount": d["invoice_amount"],

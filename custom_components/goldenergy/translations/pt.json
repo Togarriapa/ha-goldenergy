@@ -1,0 +1,185 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Área de cliente Goldenergy",
+        "description": "O mesmo acesso de clientes.goldenergy.pt e da aplicação Goldenergy.",
+        "data": {
+          "username": "Número de cliente ou NIF",
+          "password": "Palavra-passe"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Acesso à Goldenergy recusado",
+        "description": "A Goldenergy já não aceita a palavra-passe guardada para {username}. Introduza a atual.",
+        "data": {
+          "password": "Palavra-passe"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "A Goldenergy recusou o acesso. Verifique o número de cliente ou NIF e a palavra-passe.",
+      "cannot_connect": "Não foi possível contactar a Goldenergy."
+    },
+    "abort": {
+      "already_configured": "Esta conta Goldenergy já está configurada.",
+      "reauth_successful": "Palavra-passe atualizada."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções da Goldenergy",
+        "description": "Os contadores de gás medem metros cúbicos, mas o gás é faturado em kWh. Introduza o fator de conversão da sua fatura para obter o gás em kWh.",
+        "data": {
+          "gas_kwh_per_m3": "Fator de conversão do gás (kWh por m³)"
+        },
+        "data_description": {
+          "gas_kwh_per_m3": "Aplica-se apenas aos dados novos; as estatísticas já importadas mantêm o fator anterior."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "invoice_unpaid": {
+        "name": "Fatura por pagar"
+      }
+    },
+    "calendar": {
+      "invoices": {
+        "name": "Faturas"
+      }
+    },
+    "event": {
+      "new_invoice": {
+        "name": "Nova fatura",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_invoice": "Nova fatura"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "balance": {
+        "name": "Saldo"
+      },
+      "invoice_amount": {
+        "name": "Última fatura"
+      },
+      "invoice_due": {
+        "name": "Data limite da última fatura"
+      },
+      "invoice_status": {
+        "name": "Estado da última fatura",
+        "state": {
+          "paid": "Paga",
+          "pending": "Pendente"
+        }
+      },
+      "reading_date": {
+        "name": "Última leitura do contador"
+      },
+      "next_reading_date": {
+        "name": "Próxima leitura do contador"
+      },
+      "month_kwh": {
+        "name": "Eletricidade no último mês"
+      },
+      "amount_owed": {
+        "name": "Valor em dívida"
+      },
+      "billed_12m": {
+        "name": "Faturado nos últimos 12 meses"
+      },
+      "price_per_kwh": {
+        "name": "Preço médio por kWh"
+      },
+      "electricity_meter_index": {
+        "name": "Contador de eletricidade"
+      },
+      "electricity_last_consumption": {
+        "name": "Eletricidade desde a leitura anterior"
+      },
+      "electricity_power": {
+        "name": "Potência contratada"
+      },
+      "electricity_tariff": {
+        "name": "Tarifário",
+        "state": {
+          "simples": "Simples",
+          "bi_horario": "Bi-horário",
+          "tri_horario": "Tri-horário"
+        }
+      },
+      "gas_meter_index": {
+        "name": "Contador de gás"
+      },
+      "gas_meter_index_energy": {
+        "name": "Contador de gás (energia)"
+      },
+      "gas_last_consumption": {
+        "name": "Gás desde a leitura anterior"
+      },
+      "gas_last_consumption_energy": {
+        "name": "Gás desde a leitura anterior (energia)"
+      },
+      "register_index": {
+        "name": "Contador {register}"
+      }
+    }
+  },
+  "selector": {
+    "energy": {
+      "options": {
+        "electricity": "Eletricidade",
+        "gas": "Gás"
+      }
+    }
+  },
+  "exceptions": {
+    "above_average": "A leitura está acima do seu consumo médio. Confirme-a e repita com a confirmação de consumo acima da média ativada.",
+    "below_last": "A leitura é inferior à última leitura registada.",
+    "reading_rejected": "A Goldenergy recusou a leitura: {message}",
+    "api_error": "Não foi possível contactar a Goldenergy: {error}",
+    "invalid_values": "Eram esperados {expected} valores ({registers}), mas foram indicados {count}.",
+    "no_service": "Não existe nenhum serviço de {energy} para este destino.",
+    "ambiguous_account": "Esta entrada tem mais do que uma conta com {energy}. Escolha antes um dispositivo Goldenergy.",
+    "unknown_target": "Este dispositivo ou entrada da Goldenergy não está carregado."
+  },
+  "services": {
+    "submit_reading": {
+      "name": "Enviar leitura do contador",
+      "description": "Envia uma leitura do contador à Goldenergy, como na área de cliente.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "A conta Goldenergy para a qual enviar a leitura."
+        },
+        "config_entry_id": {
+          "name": "Entrada de configuração",
+          "description": "Usar em vez do dispositivo quando a entrada tem uma única conta com esta energia."
+        },
+        "energy": {
+          "name": "Energia",
+          "description": "A que contador pertence a leitura."
+        },
+        "values": {
+          "name": "Valores",
+          "description": "Índice inteiro de cada registo, pela ordem do contador (por exemplo vazio, ponta, cheia). O gás tem um só valor."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Data da leitura. Por omissão, hoje."
+        },
+        "confirm_above_average": {
+          "name": "Confirmar consumo acima da média",
+          "description": "Enviar mesmo que a Goldenergy indique que o consumo está acima da média."
+        }
+      }
+    }
+  }
+}
