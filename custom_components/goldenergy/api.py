@@ -86,7 +86,7 @@ class GoldenergyClient:
             "billingAccounts/groupedservices-single", {"BillingAccountNo": account_no}
         ) or {}
         docs = await self._get(
-            "account-documents/calc-docs", {"BillingAccountNo": account_no, "PageSize": 1}
+            "account-documents/calc-docs", {"BillingAccountNo": account_no, "PageSize": 12}
         )
 
         reading = chart = None
@@ -127,15 +127,23 @@ def _date(value: Any) -> date | None:
         return None
 
 
+def invoice_summary(invoice: dict[str, Any]) -> str:
+    """Calendar title, e.g. 'Goldenergy invoice €12.34 (unpaid)'."""
+    amount = invoice.get("amount")
+    money = f" €{amount:.2f}" if amount is not None else ""
+    return f"Goldenergy invoice{money} ({'paid' if invoice.get('paid') else 'unpaid'})"
+
+
 def parse_summary(
     detail: dict[str, Any], docs: Any, reading: Any, chart: Any
 ) -> dict[str, Any]:
-    invoice = ((docs or {}).get("items") or [None])[0]
+    items = (docs or {}).get("items") or []
+    invoice = max(items, key=lambda i: i.get("postingDate") or "", default=None)  # newest
     last_reading = (reading or {}).get("reading")
 
     month_kwh = month = None
-    items = sorted((chart or {}).get("items") or [], key=lambda i: i.get("date") or "")
-    for item in reversed(items):
+    chart_items = sorted((chart or {}).get("items") or [], key=lambda i: i.get("date") or "")
+    for item in reversed(chart_items):
         energies = [e for e in item.get("energies") or [] if e.get("energyType") != 0]  # 0 = gas
         meters = [m for e in energies for m in e.get("meters") or []]
         if meters:
@@ -147,6 +155,11 @@ def parse_summary(
         "account": detail.get("billingAccountNo"),
         "balance": detail.get("balanceAmount"),
         "next_reading_date": _date(detail.get("nextReadingDate")),
+        "invoices": [
+            {"amount": i.get("amount"), "due": _date(i.get("dueDate")), "paid": bool(i.get("charged")),
+             "document": i.get("documentNo")}
+            for i in items
+        ],
         "invoice_amount": invoice.get("amount") if invoice else None,
         "invoice_issued": _date(invoice.get("postingDate")) if invoice else None,
         "invoice_due": _date(invoice.get("dueDate")) if invoice else None,

@@ -12,6 +12,11 @@ Unofficial custom integration that reads your [Goldenergy](https://goldenergy.pt
 | Next meter reading | When the next reading is due |
 | Electricity last month | kWh for the latest month the portal has (real + estimated) |
 
+It also adds:
+
+- **Invoice unpaid** (binary sensor, problem): on when the newest invoice is not paid. Attributes: `amount`, `due_date`, `overdue` (the due date has passed).
+- **Goldenergy invoices** (calendar): an all-day event on each invoice's due date, e.g. "Goldenergy invoice €12.34 (unpaid)", for the last 12 invoices the portal returns.
+
 It refreshes every 6 hours.
 
 ## Install
@@ -27,7 +32,7 @@ Then: *Settings → Devices & services → Add integration → Goldenergy*, and 
 - It uses the JSON API behind the customer portal (`api-clientes-bc.goldenergy.pt`), the same calls the portal's own pages make. It is not an official API and can change without notice.
 - The website's login sends a reCAPTCHA token. This integration uses the plain login route without one (`/api/user-auth/token`). If Goldenergy starts requiring reCAPTCHA there, setup fails with "Goldenergy refused the login".
 - Only the newest account and its electricity service are read. Gas consumption is not shown yet.
-- A changed password shows up as failed updates; remove and re-add the integration.
+- A changed password triggers Home Assistant's re-authentication prompt (enter the new password; the client number stays).
 - Your password is stored in Home Assistant's config entry, like any other integration login.
 
 ## Test

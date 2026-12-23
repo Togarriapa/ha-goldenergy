@@ -8,6 +8,11 @@
           "username": "Client number or NIF",
           "password": "Password"
         }
+      },
+      "reauth_confirm": {
+        "title": "Goldenergy login refused",
+        "description": "Goldenergy no longer accepts the saved password for {username}. Enter the current one.",
+        "data": { "password": "Password" }
       }
     },
     "error": {
@@ -15,10 +20,17 @@
       "cannot_connect": "Could not reach Goldenergy."
     },
     "abort": {
-      "already_configured": "This Goldenergy account is already set up."
+      "already_configured": "This Goldenergy account is already set up.",
+      "reauth_successful": "Password updated."
     }
   },
   "entity": {
+    "binary_sensor": {
+      "invoice_unpaid": { "name": "Invoice unpaid" }
+    },
+    "calendar": {
+      "invoices": { "name": "Invoices" }
+    },
     "sensor": {
       "balance": { "name": "Balance" },
       "invoice_amount": { "name": "Latest invoice" },
